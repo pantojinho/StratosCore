@@ -1,0 +1,58 @@
+Subject: StratosCore Rev A | Budget estimate and process review for five prototypes
+
+Hello,
+
+Could you estimate the cost and feasibility of five identical prototype
+PCB assemblies plus five loose display/touch modules? This is an early
+budget inquiry only. Please do not start fabrication, source parts, make
+substitutions or open an order. Layout and safety reviews are still open.
+
+Please quote in USD with date, validity, lead time and the following items
+shown separately.
+
+1. Five 60 x 84 mm, nominal 1.6 mm, 4-layer boards. Use JLC04161H-3313
+   or identify the actual equivalent stack for pricing. Assume 1 oz outer,
+   0.5 oz inner copper. State finish, panel, setup and test costs.
+2. SMT assembly, stencils, inspection and any hand assembly or special
+   process fees. Estimate 237 top placements and one rear SMT header
+   (BM12B-GHS-TBT) per board. A rear through-hole holder remains undefined.
+   Leave the holder and its installation unpriced and identify this gap.
+   Show any saving if the rear header is supplied loose, with only top
+   side assembly at the factory. Both options retain the same part.
+3. Please fill pricing-only.csv with current stock, MOQ, unit price,
+   lead time, exact manufacturer and full ordering code. List shortages
+   and unavoidable purchase overage separately. Quantities are net usage
+   for the five-unit lot, without spares. Several codes need confirmation.
+   The list covers 47 of the 239 provisional fitted positions per board.
+   192 positions including passives and unresolved items have no firm
+   code yet. Report missing costs explicitly. Do not count these as free.
+   If possible, give a separate allowance per board for the following
+   unpriced groups with provisional values, with your assumptions listed.
+   - 90 capacitors (70 x 0402, 12 x 0603, 8 x 0805)
+   - 72 resistors (67 x 0402, 5 x 0603)
+   - 6 inductors (4 x 0603, 1 x 0805, 1 x 1008) and 1 SOT-23 MOSFET
+   The remaining 23 have unresolved values or part definitions. This
+   includes the holder above. No part selection or purchase is requested.
+4. Quote five loose Orient AFY240320A1-2.8INTH-C1 modules separately,
+   including capacitive touch. Can you provide a controlled drawing and
+   revision, TFT supply and logic domains, both FPC drawings with contact
+   side and bends, and a separate price for two labelled evaluation samples?
+   Exclude the two optional samples from the five-unit cost.
+5. Show freight and taxes separately. No cells, case, programming,
+   credentials, functional power-up or coating. No factory battery tests.
+
+Please also advise on the following process limits.
+
+- Can you support 0.127 mm trace/space and 0.35/0.20 mm through vias?
+  State annular ring, registration and track-to-mask limits. Provide
+  solver geometries for 50 ohm RF and 90 ohm differential USB over L2.
+- For ICM-42688-P and BMP581, what mask and stencil process can you
+  support? Please review shared openings vs per-pad mask and state
+  registration, minimum dams and any premium. Nominal per-pad gaps under
+  study are 0.15 mm and 0.16 mm respectively. Bosch recommends no mask
+  under BMP581. Do not change the apertures without engineering review.
+- Please state thermal via-in-pad filling/capping options, extra costs
+  and stencil requirements for exposed pads, RPW0010A and MAX-M10S.
+
+The engineering team will review your response before any production
+files or final order request. Thank you.

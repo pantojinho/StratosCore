@@ -1,10 +1,16 @@
 # Project status
 
-Last updated: 2026-09-24. Current phase: **Astra-led hardware engineering closure and candidate refinement**.
+Last updated 2026-12-14. Current phase: **Astra-led hardware engineering closure and candidate refinement**.
 
 Astra has already assumed full technical leadership, coordination, review and integration of StratosCore, as accepted by the owner in revised D20. Claude, Hermes, Sol and other AI agents execute bounded tasks delegated by Astra. The immediate objective remains exact component/application/interface closure, candidate correction and hardware/PCBA readiness. [Astra project control and agent handover](ASTRA_PROJECT_CONTROL.md) records the received summary, its evidence boundaries and the T1–T8 candidate queue.
 
 Execution is coordinated through the [Astra-led engineering workboard](PRE_ASTRA_WORKBOARD.md). Parallel agents follow the [swarm protocol](SWARM_PROTOCOL.md); Astra as integrator reconciles shared status, decision, open-question, handoff and BOM files. The reusable [Astra execution prompt](ASTRA_EXECUTION_PROMPT.md) remains **NOT READY** for final frozen-baseline implementation until its input manifest and every handoff gate are complete.
+
+## Candidate update · 2026-12-14
+
+[Current review, evidence and unresolved work](../candidates/claude-oneshot-revA/review/2026-12-14/README.md) supersedes previous candidate counts. T3 was corrected without moving components or vias. KiCad 10.0.9 reports 0 clearance errors, at least 199 mask errors, 14 warnings and 2 separate LoRa opens. ERC still reports 1 error and 5 warnings. The 970-pin comparison matches. T2 remains open because the integrated board has one U7 exposed-pad via. T5 has a verified R91 connection to 3V3_ADSB, with off-state behavior still open. The 25-point access inventory applies only to the candidate.
+
+The [unpowered fit study](../candidates/claude-oneshot-revA/mech/prova/README.md) spans 74 × 91 × 40.4 mm with external screw lugs. Seven printable objects passed nominal digital checks. Physical fit and retention are untested. The [budget inquiry](../candidates/claude-oneshot-revA/cotacao/README.md) covers codes for 47 of 239 planned fitted positions and a separate display. No RFQ was sent. No approved production BOM, manufacturing release or change to D01–D29. O05, O01, RF, factory and independent review remain blocking.
 
 ## Completed and verified
 
@@ -24,7 +30,7 @@ Execution is coordinated through the [Astra-led engineering workboard](PRE_ASTRA
 | Mechanical planning | 84 x 60 mm PCB and about 88 x 64 x 37 mm two-cell enclosure are starting envelopes | Printed dummy, exact holder and display connector/sample fit remain |
 | Manufacturing plan | Four-layer Chinese PCBA workflow and release gates documented. BOM-02 (PR #168) consolidated the per-MPN sourcing evidence register 2026-09-22 (`bom/SOURCING_EVIDENCE.md`): 6 dated SNAPSHOT rows plus 19 authorized-channel CHANNEL-ONLY groups, no fabricated stock/price. The [BOM gap audit](BOM_BASELINE_GAP_AUDIT.md) counted 58 planning rows, 7 literal MPN TBDs, family-only protection, 37 supplier-ID TBDs and no planned quantities | No Gerbers, CPL or engineering parts baseline exist yet; engineering baseline work is O27/BOM-01/03. DFT-01 froze 17-row pre-placement coverage; Astra still assigns references/coordinates. Purchase-time recheck remains authoritative; annotated/final orderable BOMs follow capture/review |
 
-## Out-of-baseline comparison candidate (2026-09-23)
+## Historical comparison candidate (2026-09-23)
 
 At the owner's explicit request, a complete one-shot KiCad candidate (12-sheet schematic, routed 4-layer 60 x 84 mm PCB, display/2S-cell/enclosure 3D) was generated in [`candidates/claude-oneshot-revA/`](../candidates/claude-oneshot-revA/README.md) for comparison with the Astra pass. It is **not** a baseline, does not close any gate below and keeps every unverified value `TBD`. Its [issue list](../candidates/claude-oneshot-revA/docs/ISSUES.md) records baseline defects that need independent review in `hardware/footprints/`: MMC5983MA pad centres (+/-1.05 mm vs MEMSIC 2.550 mm centre-to-centre, corner pads overlap), BMP581 pad centres (+/-0.6 mm vs Bosch 1.525 mm, 0.04 mm corner gap), TXU0202 footprint uses the DGS 3 x 3 mm package instead of DCU, TPS259474L footprint uses RPU instead of RPW, and BM12B-GHS-TBT is a vertical header, plus GPIO/expander allocation gaps (EXP_CS, SX1262 NRESET, RP2040 RUN, touch reset).
 

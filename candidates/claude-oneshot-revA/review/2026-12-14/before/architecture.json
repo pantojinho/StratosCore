@@ -1,0 +1,80 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T10:13:07",
+    "ignored_checks": [
+        {
+            "description": "Label connected to only one pin",
+            "key": "isolated_pin_label"
+        },
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5",
+            "violations": []
+        },
+        {
+            "path": "/01 Compute/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/b810a622-1a31-455d-b5c9-ff54dfac5a79",
+            "violations": []
+        },
+        {
+            "path": "/04 Sensors/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/cf577a21-dd07-4616-9d9e-538543122bf8",
+            "violations": []
+        },
+        {
+            "path": "/07 Power - HOLD/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/ab55dbd8-17a6-41ca-8b92-061365fe4e3e",
+            "violations": []
+        },
+        {
+            "path": "/02 Interfaces/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/60ece3df-f8ea-426b-bf32-b4335d0483e8",
+            "violations": []
+        },
+        {
+            "path": "/05 LoRa/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/bfbfe5b3-ddfc-4cec-830a-81db1449da8e",
+            "violations": []
+        },
+        {
+            "path": "/08 Connectors/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/b6f53671-9d0e-4e89-a0cb-c88953abcbb9",
+            "violations": []
+        },
+        {
+            "path": "/03 GNSS - HOLD/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/11e8ba75-317d-478c-89c9-1232cac30c2c",
+            "violations": []
+        },
+        {
+            "path": "/06 ADS-B/",
+            "uuid_path": "/5c932ca1-cba6-47ad-bf93-52183070e0c5/627f4e93-d1ab-4e80-92df-f9c32fb14ef8",
+            "violations": []
+        }
+    ],
+    "source": "StratosCore.kicad_sch"
+}

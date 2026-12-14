@@ -1,0 +1,372 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T10:34:52",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "StratosCore_Claude.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [LORA_RFO] on F.Cu, length 0.7800 mm",
+                    "pos": {
+                        "x": 50.87,
+                        "y": 63.485
+                    },
+                    "uuid": "f7745149-ba22-4808-a69e-61f759728e7e"
+                },
+                {
+                    "description": "Pad 23 [LORA_RFO] of U40 on F.Cu",
+                    "pos": {
+                        "x": 49.65,
+                        "y": 65.2625
+                    },
+                    "uuid": "a8d4363d-a309-4001-9088-2bb5c292334c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [LORA_RFI_P] on F.Cu, length 0.7076 mm",
+                    "pos": {
+                        "x": 51.2685,
+                        "y": 61.9615
+                    },
+                    "uuid": "57698a22-7d82-47bb-9330-fda39153558b"
+                },
+                {
+                    "description": "Pad 21 [LORA_RFI_P] of U40 on F.Cu",
+                    "pos": {
+                        "x": 50.65,
+                        "y": 65.2625
+                    },
+                    "uuid": "1a405cd7-2d28-4580-a202-b2a77935be95"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R96 on F.Silkscreen",
+                    "pos": {
+                        "x": 52.88,
+                        "y": 30.103641
+                    },
+                    "uuid": "29d340fc-84b7-4964-a4d4-49decf517cd6"
+                },
+                {
+                    "description": "Polygon of U54 on F.Silkscreen",
+                    "pos": {
+                        "x": 53.26,
+                        "y": 29.45
+                    },
+                    "uuid": "6e416bff-5c5b-4bf7-9028-257626e94fb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U31 on F.Silkscreen",
+                    "pos": {
+                        "x": 4.23,
+                        "y": 41.26
+                    },
+                    "uuid": "65350bca-429d-46da-a382-0ea2c445d8a7"
+                },
+                {
+                    "description": "Pad 1 [I2C_SCL] of U31 on F.Cu",
+                    "pos": {
+                        "x": 4.35,
+                        "y": 41.625
+                    },
+                    "uuid": "5a2085ab-0b98-4d89-9d67-ce549c37b198"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U31 on F.Silkscreen",
+                    "pos": {
+                        "x": 4.35,
+                        "y": 41.38
+                    },
+                    "uuid": "1504e7c7-6628-4611-afcb-b34b868dab56"
+                },
+                {
+                    "description": "Pad 1 [I2C_SCL] of U31 on F.Cu",
+                    "pos": {
+                        "x": 4.35,
+                        "y": 41.625
+                    },
+                    "uuid": "5a2085ab-0b98-4d89-9d67-ce549c37b198"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Footprint 'Fiducial_1mm_Mask2mm' does not match copy in library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID2",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 33.0
+                    },
+                    "uuid": "0b969ad9-3abf-40aa-9546-851c020f1033"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Bosch_BMP581_LGA-10_2x2mm_CORRECTED' does not match copy in library 'SC'",
+            "items": [
+                {
+                    "description": "Footprint U32",
+                    "pos": {
+                        "x": 48.6,
+                        "y": 2.1
+                    },
+                    "uuid": "154d2995-c0bb-4cf7-9fd7-f704e7e6a302"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Fiducial_1mm_Mask2mm' does not match copy in library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID1",
+                    "pos": {
+                        "x": 43.163483,
+                        "y": 8.375856
+                    },
+                    "uuid": "1f943649-164a-4381-a4dc-7d072d6c22db"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm' does not match copy in library 'Package_DFN_QFN'",
+            "items": [
+                {
+                    "description": "Footprint U40",
+                    "pos": {
+                        "x": 50.4,
+                        "y": 67.2
+                    },
+                    "uuid": "444f4edc-2fc6-4df1-9a4a-4473bd11ef7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'LFCSP-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm' does not match copy in library 'Package_CSP'",
+            "items": [
+                {
+                    "description": "Footprint U54",
+                    "pos": {
+                        "x": 55.4,
+                        "y": 30.2
+                    },
+                    "uuid": "8560d5bb-394f-462f-8b2d-6cf7ce4160b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm' does not match copy in library 'Package_DFN_QFN'",
+            "items": [
+                {
+                    "description": "Footprint U20",
+                    "pos": {
+                        "x": 47.5,
+                        "y": 42.5
+                    },
+                    "uuid": "950a2818-711a-43d9-86f7-9998985b93c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm' does not match copy in library 'Package_DFN_QFN'",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 31.8,
+                        "y": 79.6
+                    },
+                    "uuid": "b31fb67b-4317-4f5e-a406-cb470f9f71b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Fiducial_1mm_Mask2mm' does not match copy in library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID3",
+                    "pos": {
+                        "x": 47.5,
+                        "y": 58.5
+                    },
+                    "uuid": "e5f8eda2-4c38-49bd-8d8e-4c32002a7e6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'TDK_ICM-42688-P_LGA-14_3x2.5mm_P0.5mm' does not match copy in library 'SC'",
+            "items": [
+                {
+                    "description": "Footprint U30",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 42.0
+                    },
+                    "uuid": "f137da41-b78b-45de-b8bc-fa7fe280f834"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.401923,
+                        "y": 1.499999
+                    },
+                    "uuid": "e6e97f96-3f50-4c69-a6ab-0f6a46308984"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.15,
+                        "y": 1.1
+                    },
+                    "uuid": "8ef81b65-5e4d-4d01-b7d4-6dc7aca7448e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.045576,
+                        "y": 2.479055
+                    },
+                    "uuid": "e74bd4e7-e86a-47ec-b3d0-5bbc58cb8afe"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.15,
+                        "y": 19.5
+                    },
+                    "uuid": "c5340e6c-07de-4cf3-89be-81a5cb7afc8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 41.8,
+                        "y": 0.9
+                    },
+                    "uuid": "be29ea20-dc84-4921-9258-8dd076c38f56"
+                },
+                {
+                    "description": "Polygon of U33 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.8,
+                        "y": 1.3
+                    },
+                    "uuid": "7ce996e0-5b18-4403-aa57-803c9b13d87f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [LORA_RFI_P] on F.Cu, length 0.2707 mm",
+                    "pos": {
+                        "x": 50.1475,
+                        "y": 61.5481
+                    },
+                    "uuid": "faee0889-3b82-4a42-9a80-427d96428c3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

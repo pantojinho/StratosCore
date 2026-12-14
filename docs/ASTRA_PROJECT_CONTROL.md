@@ -30,13 +30,13 @@ Two discrepancies need explicit handling. The supplied summary calls U2 `TPD1E0B
 
 ## Astra-owned next work
 
-These are inherited tasks, not completions claimed by this documentation change. Astra assigns execution and reviews the result; the [engineering workboard](PRE_ASTRA_WORKBOARD.md) retains the existing subsystem task IDs and dependencies.
+This table preserves the inherited tasks. The [December candidate review](../candidates/claude-oneshot-revA/review/2026-12-14/README.md) records T1 alternatives, T2/T5 discrepancies, T3 correction and partial T7/T8 results. Astra assigns execution and reviews the result; the [engineering workboard](PRE_ASTRA_WORKBOARD.md) retains the existing subsystem task IDs and dependencies.
 
 | ID | Next action | Required evidence / dependency |
 | --- | --- | --- |
 | T1 | Review the USB corner and prepare 2–3 placement options before moving parts | Reconcile U2 identity; show connector/ESD/eFuse paths and obtain the requested owner choice before moving the proposed arrangement |
 | T2 | Review U7 buck routing, current loops and thermal vias | Exact RGT0016C drawing and TI application evidence; preserve ground connections and record thermal/routing checks |
-| T3 | Resolve the 10 reported U3 clearance defects | Inspect actual nets and geometry; apply supported local corrections and rerun DRC without weakening global rules |
+| T3 | Corrected in candidate 2026-12-14 | 10 to 0 clearance errors after GND reroute, same rule set. Review remains part of final implementation |
 | T4 | Evaluate and implement the candidate S1 mask choice when supported | Exact sensor land/mask requirements, feasible assembler process and per-pad evidence; fresh DRC and independent review |
 | T5 | Implement and check A5–A8 candidate digital decisions | Resolve A7 pull-up rail and off-state behavior first; check boot states, collisions, schematic/PCB parity and ERC |
 | T6 | Inspect the complete candidate in KiCad GUI and 3D | Review every sheet and board region; document proposals before edits dependent on unresolved choices |
