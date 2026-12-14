@@ -4,7 +4,21 @@
 
 ![Modelo das peças montadas sem parafusos](case.jpg)
 
-## Impressão em casa
+## Comece com a amostra de 31 mm
+
+1. Abra [StratosCore-teste.3mf](StratosCore-teste.3mf) no fatiador como geometria em milímetros. A amostra contém um trecho da frente, um trecho do fundo e **dois** botões idênticos aos do case. Para usar STL, imprima uma [guia](teste-rapido/guia.stl), um [apoio](teste-rapido/apoio.stl) e duas cópias de [botao.stl](botao.stl). Preserve a orientação e a escala de 100%.
+2. Selecione sua impressora e o perfil de PLA. Como ponto de partida, use bico de 0,4 mm, camada de 0,2 mm inclusive na base, três perímetros, quatro camadas sólidas em cima e embaixo, 15% de preenchimento em grade, largura variável e sem suportes. Use **borda externa de aderência de 4 mm**. Sem essa borda, o PrusaSlicer alertou que os dois botões poderiam se soltar.
+3. Retire a borda, inclusive em volta das abas dos botões. Apoie a guia mais larga com os dois canais para cima. Deslize um botão em cada canal, com a ponta longa voltada para fora. Alinhe o furo cego do apoio com o furo passante da guia. Segure as peças juntas. Verifique se os dois botões ficam presos e deslizam separadamente. Eles não voltam sozinhos.
+4. Se quiser testar a rosca, use um parafuso para plástico de 3 × 20 mm, cabeça não escareada. Introduza pelo furo passante e aperte à mão. Pare se a peça abrir, trincar ou exigir força. Se o teste falhar, ajuste a impressão e repita apenas a amostra. Ela verifica o encaixe local. A caixa inteira ainda pode empenar ou apresentar interferências.
+
+| [Fatiamento no PrusaSlicer 2.9.2](../../review/2026-12-14/after/slicing.txt) | Peças | Camadas | PLA estimado | Tempo estimado |
+| --- | ---: | ---: | ---: | ---: |
+| Amostra | 4 | 68 | 4,31 g | 30 min 42 s |
+| Prova completa | 7 | 140 | 98,46 g | 9 h 58 min 26 s |
+
+Ambos passaram sem alertas no perfil de referência, com filamento de 1,75 mm e densidade de 1,24 g/cm³. Confira no seu fatiador o tempo, consumo e a primeira camada. Não houve impressão física.
+
+## Impressão da prova completa
 
 Abra [StratosCore-prova.3mf](StratosCore-prova.3mf) como geometria. A mesa de referência mede 220 × 220 mm. Selecione sua impressora e perfil de filamento no fatiador. A escala é 100% em milímetros. O arquivo já contém **sete objetos**, com dois botões. Em mesa menor use os STL individuais, sem redimensionar.
 
@@ -17,7 +31,7 @@ Abra [StratosCore-prova.3mf](StratosCore-prova.3mf) como geometria. A mesa de re
 | [tela.stl](tela.stl) | 1 | 50,45 × 69,90 mm, face lisa para baixo, pés integrados de 5 mm |
 | [volume.stl](volume.stl) | 1 | 45,1 × 82,2 × 23,7 mm, moldura aberta |
 
-Sugestão inicial para FDM em bancada com PLA e bico de 0,4 mm. Use camada de 0,20 mm, três perímetros e 15–20% de preenchimento. Comece sem suportes. Confira a primeira camada, letras, aberturas e a união entre os botões na prévia. As letras têm rebaixo de 0,4 mm. A lingueta entre os dois canais mede 0,7 mm. Use largura de linha variável se o fatiador a omitir. Uma borda removível pode ajudar nos botões. Remova as rebarbas e evite alargar os furos antes de medir. Para economizar material, imprima primeiro a frente e os dois botões.
+Use o perfil da amostra. Confira as letras, aberturas e a lingueta de 0,7 mm entre os canais na prévia. As letras têm rebaixo de 0,4 mm. Retire a borda e evite alargar os furos antes de medir. Para reaproveitar os botões da amostra, imprima somente os cinco STL restantes.
 
 ## Montagem de prova
 
@@ -43,4 +57,6 @@ python3 plate.py
 python3 verify.py
 ```
 
-Para a conferência opcional com a placa exportada pelo KiCad, use `python3 verify.py --board /caminho/placa.step`. A [revisão de engenharia](../../review/2026-12-14/README.md) descreve a exportação. O teste exige o conjunto completo com os modelos da mesma revisão. Geometria sob CERN-OHL-P-2.0. Fonte do projeto em [StratosCore](https://github.com/pantojinho/StratosCore).
+Para repetir o fatiamento dos dois 3MF com `prusa-slicer` 2.9.2 no PATH, execute `python3 check_slicing.py`. A rotina confere as malhas, os nomes e quantidades das peças, o número de camadas e os avisos. O G-code fica apenas em diretório temporário.
+
+Para a conferência opcional com a placa exportada pelo KiCad, use `python3 verify.py --board /caminho/placa.step`. A [revisão de engenharia](../../review/2026-12-14/README.md) descreve a exportação e as distâncias insuficientes dos sensores em relação aos cilindros da bateria. O teste exige o conjunto completo com os modelos da mesma revisão. Geometria sob CERN-OHL-P-2.0. Fonte do projeto em [StratosCore](https://github.com/pantojinho/StratosCore).

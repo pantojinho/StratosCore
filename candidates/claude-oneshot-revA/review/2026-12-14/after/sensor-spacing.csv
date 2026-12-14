@@ -1,0 +1,7 @@
+sensor,obstacle,minimum_mm,nominal_3d_mm,margin_mm,result
+U31,BT1-left,15,14.893,-0.107,FAIL
+U31,BT1-right,15,34.775,19.775,PASS
+U31,L1,15,43.170,28.170,PASS
+U31,L2,15,20.427,5.427,PASS
+U33,BT1-left,10,12.202,2.202,PASS
+U33,BT1-right,10,5.919,-4.081,FAIL

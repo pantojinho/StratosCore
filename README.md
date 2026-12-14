@@ -8,11 +8,12 @@ StratosCore is an open-source portable field, aviation, meteorological, navigati
 
 | Objetivo | Arquivo |
 | --- | --- |
+| Testar os botões e um parafuso antes de gastar material | [Amostra 3MF](candidates/claude-oneshot-revA/mech/prova/StratosCore-teste.3mf) · [Instruções](candidates/claude-oneshot-revA/mech/prova/README.md) · Estimativa de 4,31 g de PLA em 31 min |
 | Imprimir as sete peças em mesa de 220 × 220 mm | [3MF pronto para fatiar](candidates/claude-oneshot-revA/mech/prova/StratosCore-prova.3mf) · [ZIP com STL](candidates/claude-oneshot-revA/mech/prova/StratosCore-STL.zip) · [Montagem e medidas](candidates/claude-oneshot-revA/mech/prova/README.md) |
 | Pedir estimativa para cinco placas e cinco telas | [ZIP de cotação em inglês](candidates/claude-oneshot-revA/cotacao/StratosCore-RFQ.zip) · [Como comparar os preços](candidates/claude-oneshot-revA/cotacao/README.md) |
 | Ver as correções e o que falta antes da compra | [Revisão e relatórios KiCad](candidates/claude-oneshot-revA/review/2026-12-14/README.md) |
 
-O ZIP de cotação contém uma consulta parcial de preços. Não há Gerbers, arquivos de furação ou pacote de montagem aprovado. Não envie os arquivos históricos de `outputs/` para fabricação.
+O ZIP de cotação contém o texto para o fornecedor e uma planilha de preços para comparar duas opções de montagem. Há 23 posições por placa fora da estimativa. Não há Gerbers, arquivos de furação ou pacote de montagem aprovado. Não envie os arquivos históricos de `outputs/` para fabricação.
 
 ## Current status
 

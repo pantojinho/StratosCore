@@ -19,19 +19,21 @@ shown separately.
    Leave the holder and its installation unpriced and identify this gap.
    Show any saving if the rear header is supplied loose, with only top
    side assembly at the factory. Both options retain the same part.
-3. Please fill pricing-only.csv with current stock, MOQ, unit price,
-   lead time, exact manufacturer and full ordering code. List shortages
-   and unavoidable purchase overage separately. Quantities are net usage
-   for the five-unit lot, without spares. Several codes need confirmation.
-   The list covers 47 of the 239 provisional fitted positions per board.
-   192 positions including passives and unresolved items have no firm
-   code yet. Report missing costs explicitly. Do not count these as free.
-   If possible, give a separate allowance per board for the following
-   unpriced groups with provisional values, with your assumptions listed.
+3. Please complete the yellow fields in StratosCore-RFQ.xlsx. On Parts,
+   provide current stock, MOQ, unit price, lead time, exact manufacturer
+   and full ordering code. List shortages and purchase overage separately.
+   Quantities are net usage for five units without spares. On Estimate,
+   enter batch charges for each assembly option. Leave unknowns blank.
+   Use zero only for confirmed free or included charges.
+
+   Candidate codes cover 47 of 239 positions per board. Several codes
+   need confirmation. Allowances for another 169 positions are listed
+   separately on Parts. Please state assumptions for missing ratings,
+   tolerances and exact part numbers. These provisional groups include
    - 90 capacitors (70 x 0402, 12 x 0603, 8 x 0805)
    - 72 resistors (67 x 0402, 5 x 0603)
    - 6 inductors (4 x 0603, 1 x 0805, 1 x 1008) and 1 SOT-23 MOSFET
-   The remaining 23 have unresolved values or part definitions. This
+   The remaining 23 per board have unresolved values or definitions. This
    includes the holder above. No part selection or purchase is requested.
 4. Quote five loose Orient AFY240320A1-2.8INTH-C1 modules separately,
    including capacitive touch. Can you provide a controlled drawing and

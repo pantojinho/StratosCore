@@ -49,8 +49,20 @@ O ensaio confirma o efeito das aberturas sobre o verificador. O cobre sob os sen
 | LoRa, ADS-B e GNSS | U40.23 LORA_RFO e U40.21 LORA_RFI_P continuam abertos. A ponta solta é de LORA_RFI_P. Rever a topologia contra [E449](../../docs/review_notes/SX1262_E449_REFERENCE_VALUES.md), oscilador e valores. Resolver limiar e resposta do detector ADS-B e terra de U54. Obter empilhamento e geometrias calculadas pela fábrica para RF a 50 Ω e USB a 90 Ω antes do roteamento final. Validar retornos, coexistência, antenas e ensaios conduzidos. |
 | T5, controles | U13.13 já aciona SX_NRESET com R70 para 3V3_MAIN. R91 de 10 kΩ liga RP_RUN a **3V3_ADSB**, o mesmo domínio dos pinos IOVDD de U20. U13.17 usa um expansor alimentado por 3V3_MAIN. Verificar alta impedância, acionamento apenas para nível baixo e ausência de realimentação. A5/A8 ainda não implementadas. U13.11 controla EXP_CS_N, J4.1 compartilha LCD_RST_CTRL, e GPIO8 já está ligado aos dois OE de U14 por R55. Não reutilizar GPIO8 sem garantir o estado de OE e validar o reset do touch com amostras. |
 | Tela e caixa | Obter o desenho controlado de alimentação e dos dois flexíveis, testar dois módulos Orient rotulados e confirmar o suporte 2S. A projeção do display ainda cobre parte da antena do ESP32. Resolver também a orientação vertical de J2, cabos, acesso de manutenção, ventilação e encaixes. A impressão física segue pendente. |
+| SNS-02, sensores e células | O modelo apresenta duas separações insuficientes. Rever U31 e U33 com o suporte definitivo, o isolamento térmico e as tolerâncias de montagem. A abertura acústica no fundo da prova também diverge do agrupamento superior previsto em SNS-02. |
 | Outros avisos DRC | Comparar FID1–3, U6, U20, U40 e U54 com as revisões exatas das bibliotecas e desenhos. Corrigir seis conflitos gráficos de footprints após a revisão de marcações de orientação. São dois itens de U31 sobre cobre, dois de U1 e um de U33 na borda e uma sobreposição R96/U54. |
 | T7, compra | 192 das 239 posições previstas por unidade não têm código preenchido ou têm código TBD. Há [23 referências com TBD no valor](after/summary.json). Fechar códigos, variantes, preços e disponibilidade, revisar a montagem e só então comparar o lote completo com R$ 1.000. Nenhum preço novo foi obtido. |
+
+### SNS-02 · separação dos sensores
+
+O [teste de distância](../../tools/check_sensor_clearance.py) mede a menor distância 3D entre superfícies dos sólidos no [STEP de revisão](after/StratosCore-review-STEP.zip). A interpretação usada para os mínimos do [plano mecânico](../../../../docs/MECHANICAL_RF_FLOORPLAN.md) é de borda a borda, considerando os cilindros modelados de BT1 como envelope externo das células. A esquerda e a direita seguem a vista da frente da placa. Os [seis resultados](after/sensor-spacing.csv) mostram duas falhas.
+
+| Sensor | Mínimo do projeto | Célula esquerda | Célula direita | Menor margem |
+| --- | ---: | ---: | ---: | ---: |
+| U31, magnetômetro MMC5983MA | 15 mm | **14,893 mm** | 34,775 mm | −0,107 mm |
+| U33, sensor de temperatura e umidade SHT40 | 10 mm | 12,202 mm | **5,919 mm** | −4,081 mm |
+
+U31 também fica a 43,170 mm de L1 e 20,427 mm de L2, acima de 15 mm. Os números têm a precisão do cálculo nominal. O suporte e a posição do metal real dentro dos envelopes ainda são incertos. A interferência magnética e o erro térmico exigem medição posterior. A distância aos laços de corrente, o isolamento térmico de U33, a ventilação e as demais restrições continuam em aberto. Nenhum sensor foi deslocado.
 
 ### T1 · alternativas para a região USB
 
@@ -71,6 +83,8 @@ Nenhuma dessas opções autoriza mover peças sem a escolha prevista em T1. Cons
 
 O fundo antigo invade o volume dos dois cilindros em até 1,88 mm. A frente antiga intercepta os dois flexíveis provisórios. O [teste da nova caixa](after/fit.txt) verifica os sólidos fornecidos e os gabaritos em separado. Não inclui tolerâncias de impressão, deformações, esforço, cabos externos ou simulação de RF. As dimensões externas de prova com abas são 74 × 91 × 40,4 mm. O tamanho extra acomoda folgas e parafusos fora da placa e não congela D16/D17.
 
+O [ensaio com PrusaSlicer 2.9.2](after/slicing.txt) inclui a amostra de quatro peças e a montagem completa de sete. Uma borda externa de 4 mm eliminou o aviso de baixa aderência dos dois botões no fatiador. Os STL e a geometria interna dos dois arquivos 3MF foram reproduzidos a partir das fontes. Não há teste físico de aderência ou de encaixe.
+
 Revisão de geometria em 14/12/2026 usando as transcrições do projeto. A rede do ambiente recusou a consulta direta à TI com HTTP 403. Nenhuma nova validação de datasheet, peça ou footprint é declarada. Referências primárias e datas de leitura anteriores estão nos seguintes registros.
 
 - [TI SLVSFC9C, RPW0010A, pp. 72–74 e §7.3.5.2](../../../../docs/POWER_INPUT_EVIDENCE.md) e [registro de correções de 23/09](../../../../docs/FOOTPRINT_CORRECTIONS_2026_09_23.md). [Ficha TI](https://www.ti.com/lit/ds/symlink/tps25947.pdf).
@@ -90,3 +104,5 @@ kicad-cli pcb export step --user-origin 0x0mm -o /tmp/StratosCore-review.step ki
 ```
 
 Com o ambiente Python mecânico e os modelos 3D do KiCad 10.0.6 disponíveis para a exportação, execute `python3 mech/prova/verify.py --board /tmp/StratosCore-review.step`. Os relatórios de entrada usam o mesmo ERC e DRC com `--schematic-parity --all-track-errors --refill-zones` da rotina acima sobre o commit de origem. As tabelas da biblioteca global foram configuradas antes da leitura final do ERC da arquitetura.
+
+Execute `python3 tools/check_sensor_clearance.py` com CadQuery 2.7.0 para repetir as seis medições no STEP arquivado. A opção `--board /tmp/StratosCore-review.step` usa uma exportação local. A rotina exige os volumes desta revisão e retorna **2** para insuficiência de distância. A [prova de encaixe](../../mech/prova/README.md) e o fatiamento têm testes independentes.

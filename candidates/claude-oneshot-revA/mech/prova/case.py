@@ -108,8 +108,15 @@ def parts():
             "botao": key(KEYS[0]), **gauges()}
 
 
+def sections(items):
+    """Retain both button guides, stops and one full pilot with 2.8 mm below it."""
+    region = block(57, 48, -14.4, 68, 79, 13)
+    return {"teste-rapido/guia": items["frente"].intersect(region),
+            "teste-rapido/apoio": items["fundo"].intersect(region)}
+
+
 def print_position(name, part):
-    if name in ("frente", "tela"):
+    if name in ("frente", "tela", "teste-rapido/guia"):
         part = part.rotate((0, 0, 0), (1, 0, 0), 180)
     b = part.val().BoundingBox()
     return part.translate((-b.xmin, -b.ymin, -b.zmin))
@@ -118,9 +125,11 @@ def print_position(name, part):
 def export():
     items = parts()
     assembly = cq.Assembly(name="StratosCore_FIT")
-    for name, item in items.items():
+    (HERE / "teste-rapido").mkdir(exist_ok=True)
+    for name, item in {**items, **sections(items)}.items():
         assert item.val().isValid() and item.solids().size() == 1, name
-        assembly.add(item, name=name)
+        if name in items:
+            assembly.add(item, name=name)
         printable = print_position(name, item)
         printable.val().exportStl(str(HERE / (name+".stl")), tolerance=.015,
                                   angularTolerance=.12, relative=False)

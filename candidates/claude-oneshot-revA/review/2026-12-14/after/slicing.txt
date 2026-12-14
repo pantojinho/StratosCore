@@ -1,0 +1,2 @@
+PrusaSlicer 2.9.2 / StratosCore-teste.3mf / 4 objects / 68 layers / 4.31 g / 30m 42s / no slicer warnings
+PrusaSlicer 2.9.2 / StratosCore-prova.3mf / 7 objects / 140 layers / 98.46 g / 9h 58m 26s / no slicer warnings

@@ -9,7 +9,7 @@ import cadquery as cq
 import numpy as np
 import trimesh
 
-from case import HERE, KEYS, SD_Y, block, key, parts, print_position
+from case import HERE, KEYS, SD_Y, block, key, parts, print_position, sections
 
 
 def require(ok, message):
@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--board", type=Path, help="Full 2026-12 candidate STEP")
     args = parser.parse_args()
     items = parts()
-    meshes(items)
+    meshes({**items, **sections(items)})
     items["botao2"] = key(KEYS[1])
     for (name, a), (other, b) in combinations(items.items(), 2):
         disjoint(a, b, f"{name} vs {other}")
